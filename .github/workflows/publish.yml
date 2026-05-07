@@ -1,0 +1,27 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write  # Required for OIDC trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+        with:
+          version: "latest"
+      - name: Install dependencies
+        run: uv sync
+      - name: Build package
+        run: uv build
+      - name: Publish to PyPI
+        run: uv publish
+        # Uses OIDC trusted publishing — no API token needed.
+        # Set up trusted publisher at: https://pypi.org/manage/account/publishing/
+        # Publisher: GitHub Actions, repo: nikhilkuppa/mcp-physio, workflow: publish.yml

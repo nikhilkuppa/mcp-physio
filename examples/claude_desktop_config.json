@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "physio": {
+      "command": "uvx",
+      "args": ["mcp-physio"],
+      "description": "Multimodal physiological signal analysis: EEG, ECG, eye tracking, respiration, motion, BIDS datasets."
+    }
+  }
+}

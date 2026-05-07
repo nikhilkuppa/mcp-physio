@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+*.so
+.venv/
+.env
+.uv/
+
+# Test fixtures cache (large files)
+tests/fixtures/cache/
+!tests/fixtures/cache/.gitkeep
+
+# Working directory
+~/.mcp-physio/
+
+# IDE
+.vscode/
+.idea/
+*.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Ruff
+.ruff_cache/
+
+# Pyright
+pyrightconfig.json
